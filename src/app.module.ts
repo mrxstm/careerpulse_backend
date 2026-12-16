@@ -3,8 +3,8 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { UsersModule } from './users/users.module.js';
-import { Mongoose } from 'mongoose';
 import { MongooseModule } from '@nestjs/mongoose';
+import { AuthModule } from './auth/auth.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -22,6 +22,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     MongooseModule.forRoot('mongodb://127.0.0.1:27017/careerpulse'),
     
     UsersModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
